@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EncurtLink - Erro</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      padding: 0 20px;
+    }
+    .container {
+      max-width: 600px;
+      text-align: center;
+      background-color: white;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    h1 {
+      color: #dc3545;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+    .btn {
+      display: inline-block;
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      font-weight: 500;
+      transition: background-color 0.3s;
+    }
+    .btn:hover {
+      background-color: #0069d9;
+    }
+    .error-code {
+      font-size: 72px;
+      font-weight: bold;
+      color: #dc3545;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p class="error-code">404</p>
+    <h1>Link não encontrado</h1>
+    <p><%= message || 'O link que você está tentando acessar não existe ou expirou.' %></p>
+    <a href="/" class="btn">Voltar para a página inicial</a>
+  </div>
+</body>
+</html>

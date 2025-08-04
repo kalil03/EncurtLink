@@ -1,0 +1,52 @@
+# Configuração dinâmica do Traefik
+
+http:
+  middlewares:
+    # Middleware de segurança
+    securityHeaders:
+      headers:
+        frameDeny: true
+        sslRedirect: true
+        browserXssFilter: true
+        contentTypeNosniff: true
+        stsIncludeSubdomains: true
+        stsPreload: true
+        stsSeconds: 31536000
+        customResponseHeaders:
+          X-Content-Type-Options: nosniff
+          X-Frame-Options: DENY
+          X-XSS-Protection: 1; mode=block
+          Referrer-Policy: strict-origin-when-cross-origin
+          Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+    # Middleware de compressão
+    compress:
+      compress: {}
+
+    # Middleware de rate limiting
+    rateLimit:
+      rateLimit:
+        average: 100
+        burst: 50
+        period: 1m
+
+  # Configuração de routers
+  routers:
+    # Router para a API
+    api:
+      rule: "Host(`api.encurtlink.local`)"
+      service: api
+      middlewares:
+        - securityHeaders
+        - compress
+        - rateLimit
+      # Em produção, habilite TLS
+      # tls:
+      #   certResolver: letsencrypt
+
+  # Configuração de serviços
+  services:
+    api:
+      loadBalancer:
+        servers:
+          - url: "http://api:3000"
