@@ -31,7 +31,7 @@ O projeto segue os princípios de Clean Architecture, com separação clara de r
 1. Clone o repositório:
 
 ```bash
-git clone https://github.com/seu-usuario/encurtlink.git
+git clone https://github.com/kalil03/encurtlink.git
 cd encurtlink
 ```
 
@@ -39,7 +39,6 @@ cd encurtlink
 
 ```bash
 cp .env.example .env
-# Edite o arquivo .env conforme necessário
 ```
 
 3. Inicie os containers com Docker Compose:
