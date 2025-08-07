@@ -8,7 +8,7 @@ volumes:
   postgres_data:
 
 services:
-  # Serviço da API
+  #  API
   api:
     build:
       context: .
@@ -18,7 +18,7 @@ services:
     depends_on:
       - postgres
     environment:
-      - NODE_ENV=production
+      - NODE_ENV=development
       - PORT=3000
       - API_URL=http://localhost:3000
       - FRONTEND_URL=http://localhost:8080
@@ -41,7 +41,7 @@ services:
       - "traefik.http.routers.api.rule=Host(`api.encurtlink.local`)"
       - "traefik.http.services.api.loadbalancer.server.port=3000"
 
-  # Serviço do banco de dados PostgreSQL
+  # bd postgreSQL
   postgres:
     image: postgres:14-alpine
     container_name: encurtlink-postgres
@@ -60,7 +60,7 @@ services:
       timeout: 5s
       retries: 5
 
-  # Serviço do Traefik como reverse proxy
+  # traefik como reverse proxy
   traefik:
     image: traefik:v2.9
     container_name: encurtlink-traefik

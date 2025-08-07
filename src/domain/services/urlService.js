@@ -3,35 +3,24 @@ const { Url } = require('../models');
 const { Op } = require('sequelize');
 const logger = require('../../infrastructure/logger');
 
-/**
- * Serviço para gerenciamento de URLs encurtadas
- */
+ //gerenciamento de URLs encurtadas
 class UrlService {
-  /**
-   * Cria uma nova URL encurtada
-   * @param {string} originalUrl - URL original
-   * @param {number} userId - ID do usuário (opcional)
-   * @param {number} expirationDays - Dias até a expiração
-   * @returns {Promise<Object>} - URL encurtada criada
-   */
+   //cria uma nova URL encurtada
   async createShortUrl(originalUrl, userId = null, expirationDays = null) {
     try {
-      // Validar URL
+      //validar 
       if (!this._isValidUrl(originalUrl)) {
         const error = new Error('URL inválida');
         error.name = 'ValidationError';
         throw error;
       }
-
-      // Gerar código curto único
+      //gerar código curto único
       const shortCode = await this._generateUniqueShortCode();
-      
-      // Calcular data de expiração
+      //calcular data de expiração
       const days = expirationDays || process.env.URL_EXPIRATION_DAYS || 30;
       const expiresAt = new Date();
       expiresAt.setDate(expiresAt.getDate() + parseInt(days));
-
-      // Criar URL encurtada
+      //criar URL encurtada
       const url = await Url.create({
         originalUrl,
         shortCode,
@@ -47,11 +36,7 @@ class UrlService {
     }
   }
 
-  /**
-   * Busca uma URL pelo código curto
-   * @param {string} shortCode - Código curto da URL
-   * @returns {Promise<Object>} - URL encontrada
-   */
+   //busca uma URL pelo código curto
   async getUrlByShortCode(shortCode) {
     try {
       const url = await Url.findOne({
@@ -59,7 +44,7 @@ class UrlService {
           shortCode,
           active: true,
           expiresAt: {
-            [Op.gt]: new Date() // Não expirada
+            [Op.gt]: new Date() //não expirada
           }
         }
       });
@@ -76,12 +61,8 @@ class UrlService {
       throw error;
     }
   }
-
-  /**
-   * Incrementa o contador de cliques de uma URL
-   * @param {number} urlId - ID da URL
-   * @returns {Promise<void>}
-   */
+  
+   //incrementa o cont de cliques de uma URL
   async incrementClickCount(urlId) {
     try {
       await Url.increment('clickCount', { where: { id: urlId } });
@@ -91,13 +72,7 @@ class UrlService {
     }
   }
 
-  /**
-   * Lista URLs de um usuário
-   * @param {number} userId - ID do usuário
-   * @param {number} page - Número da página
-   * @param {number} limit - Limite de itens por página
-   * @returns {Promise<Object>} - Lista paginada de URLs
-   */
+   //lista URLs de um usuário
   async getUserUrls(userId, page = 1, limit = 10) {
     try {
       const offset = (page - 1) * limit;
@@ -121,12 +96,7 @@ class UrlService {
     }
   }
 
-  /**
-   * Desativa uma URL
-   * @param {number} urlId - ID da URL
-   * @param {number} userId - ID do usuário
-   * @returns {Promise<boolean>} - Sucesso da operação
-   */
+    //desativa uma URL
   async deactivateUrl(urlId, userId) {
     try {
       const url = await Url.findOne({
@@ -150,11 +120,7 @@ class UrlService {
     }
   }
 
-  /**
-   * Gera um código curto único
-   * @returns {Promise<string>} - Código curto gerado
-   * @private
-   */
+   //gera um código curto unico
   async _generateUniqueShortCode() {
     const length = parseInt(process.env.SHORT_URL_LENGTH) || 6;
     let shortCode;
@@ -170,12 +136,7 @@ class UrlService {
     return shortCode;
   }
 
-  /**
-   * Valida se uma string é uma URL válida
-   * @param {string} url - URL a ser validada
-   * @returns {boolean} - Se a URL é válida
-   * @private
-   */
+   //valida se uma string é uma URL valida
   _isValidUrl(url) {
     try {
       new URL(url);

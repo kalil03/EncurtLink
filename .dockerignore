@@ -1,40 +1,31 @@
-# Arquivos e diretórios a serem ignorados no build do Docker
-
-# Dependências
 node_modules
 npm-debug.log
 yarn-debug.log
 yarn-error.log
 
-# Arquivos de ambiente
 .env
 .env.*
 !.env.example
 
-# Arquivos de controle de versão
 .git
 .gitignore
 .github
 
-# Arquivos de Docker
 Dockerfile*
 docker-compose*
 .dockerignore
 
-# Arquivos de documentação
 README.md
 LICENSE
 
-# Arquivos de logs
 logs
 *.log
 
-# Arquivos de testes
 test
 __tests__
 coverage
 
-# Outros arquivos
+# outros 
 .DS_Store
 .vscode
 .idea

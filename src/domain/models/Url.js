@@ -2,47 +2,6 @@ const { DataTypes } = require('sequelize');
 const { sequelize } = require('../../infrastructure/database');
 const User = require('./User');
 
-/**
- * @swagger
- * components:
- *   schemas:
- *     Url:
- *       type: object
- *       required:
- *         - originalUrl
- *         - shortCode
- *       properties:
- *         id:
- *           type: integer
- *           description: ID único da URL
- *         originalUrl:
- *           type: string
- *           description: URL original
- *         shortCode:
- *           type: string
- *           description: Código curto para a URL
- *         expiresAt:
- *           type: string
- *           format: date-time
- *           description: Data de expiração da URL
- *         userId:
- *           type: integer
- *           description: ID do usuário que criou a URL
- *         clickCount:
- *           type: integer
- *           description: Contador de cliques na URL
- *         active:
- *           type: boolean
- *           description: Indica se a URL está ativa
- *         createdAt:
- *           type: string
- *           format: date-time
- *           description: Data de criação da URL
- *         updatedAt:
- *           type: string
- *           format: date-time
- *           description: Data da última atualização da URL
- */
 const Url = sequelize.define('Url', {
   id: {
     type: DataTypes.INTEGER,
@@ -85,7 +44,7 @@ const Url = sequelize.define('Url', {
   }
 });
 
-// Relacionamento com o usuário
+//relacionamento com o usuario
 Url.belongsTo(User, { foreignKey: 'userId', as: 'user' });
 User.hasMany(Url, { foreignKey: 'userId', as: 'urls' });
 

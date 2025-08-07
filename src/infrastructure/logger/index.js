@@ -1,6 +1,6 @@
 const winston = require('winston');
 
-// Configuração dos níveis de log
+//níveis de log
 const levels = {
   error: 0,
   warn: 1,
@@ -9,14 +9,14 @@ const levels = {
   debug: 4,
 };
 
-// Função para escolher o nível de log baseado no ambiente
+// escolher o nível de log baseado no ambiente
 const level = () => {
   const env = process.env.NODE_ENV || 'development';
   const isDevelopment = env === 'development';
   return isDevelopment ? 'debug' : 'warn';
 };
 
-// Configuração dos formatos de log
+//conf dos formatos de log
 const format = winston.format.combine(
   winston.format.timestamp({ format: 'YYYY-MM-DD HH:mm:ss:ms' }),
   winston.format.colorize({ all: true }),
@@ -25,20 +25,20 @@ const format = winston.format.combine(
   ),
 );
 
-// Configuração dos transportes (destinos) dos logs
+// destinos dos logs
 const transports = [
-  // Logs de console
+  // console
   new winston.transports.Console(),
-  // Logs de erro em arquivo
+  // erro em arquivo
   new winston.transports.File({
     filename: 'logs/error.log',
     level: 'error',
   }),
-  // Todos os logs em arquivo
+  // todos os logs 
   new winston.transports.File({ filename: 'logs/all.log' }),
 ];
 
-// Criação da instância do logger
+// instância do logger
 const logger = winston.createLogger({
   level: process.env.LOG_LEVEL || level(),
   levels,

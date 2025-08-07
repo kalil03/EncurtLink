@@ -2,18 +2,12 @@ const jwt = require('jsonwebtoken');
 const { User } = require('../models');
 const logger = require('../../infrastructure/logger');
 
-/**
- * Serviço para autenticação e gerenciamento de usuários
- */
+
+ // serviço para autenticação e gerenciamento de usuários
 class AuthService {
-  /**
-   * Registra um novo usuário
-   * @param {Object} userData - Dados do usuário
-   * @returns {Promise<Object>} - Usuário criado
-   */
   async register(userData) {
     try {
-      // Verificar se o email já está em uso
+      // verificar se o email já está em uso
       const existingUser = await User.findOne({ where: { email: userData.email } });
       
       if (existingUser) {
@@ -22,10 +16,10 @@ class AuthService {
         throw error;
       }
 
-      // Criar o usuário
+      // criar o usuário
       const user = await User.create(userData);
       
-      // Remover a senha do objeto retornado
+      // remover a senha do objeto retornado
       const userWithoutPassword = this._sanitizeUser(user);
       
       logger.info(`Novo usuário registrado: ${user.email}`);
@@ -36,15 +30,9 @@ class AuthService {
     }
   }
 
-  /**
-   * Autentica um usuário e gera um token JWT
-   * @param {string} email - Email do usuário
-   * @param {string} password - Senha do usuário
-   * @returns {Promise<Object>} - Dados do usuário e token
-   */
   async login(email, password) {
     try {
-      // Buscar o usuário pelo email
+      // buscar o usuário pelo email
       const user = await User.findOne({ where: { email } });
       
       if (!user) {
@@ -53,7 +41,7 @@ class AuthService {
         throw error;
       }
 
-      // Verificar a senha
+      // verificar a senha
       const isPasswordValid = await user.checkPassword(password);
       
       if (!isPasswordValid) {
@@ -62,10 +50,10 @@ class AuthService {
         throw error;
       }
 
-      // Gerar token JWT
+      // gerar token JWT
       const token = this._generateToken(user);
       
-      // Remover a senha do objeto retornado
+      // remover a senha do objeto retornado
       const userWithoutPassword = this._sanitizeUser(user);
       
       logger.info(`Usuário autenticado: ${user.email}`);
@@ -79,11 +67,7 @@ class AuthService {
     }
   }
 
-  /**
-   * Busca um usuário pelo ID
-   * @param {number} userId - ID do usuário
-   * @returns {Promise<Object>} - Dados do usuário
-   */
+   //busca um usuário pelo ID
   async getUserById(userId) {
     try {
       const user = await User.findByPk(userId);
@@ -100,13 +84,7 @@ class AuthService {
       throw error;
     }
   }
-
-  /**
-   * Atualiza os dados de um usuário
-   * @param {number} userId - ID do usuário
-   * @param {Object} userData - Novos dados do usuário
-   * @returns {Promise<Object>} - Usuário atualizado
-   */
+  //atualiza os dados de um usuário
   async updateUser(userId, userData) {
     try {
       const user = await User.findByPk(userId);
@@ -117,7 +95,7 @@ class AuthService {
         throw error;
       }
 
-      // Verificar se está tentando atualizar o email para um que já existe
+      // verificar se está tentando atualizar o email para um que ja existe
       if (userData.email && userData.email !== user.email) {
         const existingUser = await User.findOne({ where: { email: userData.email } });
         
@@ -128,7 +106,7 @@ class AuthService {
         }
       }
 
-      // Atualizar os dados
+      // atualizar os dados
       await user.update(userData);
       
       logger.info(`Usuário ${userId} atualizado`);
@@ -139,12 +117,7 @@ class AuthService {
     }
   }
 
-  /**
-   * Gera um token JWT para o usuário
-   * @param {Object} user - Usuário
-   * @returns {string} - Token JWT
-   * @private
-   */
+    //gera um token JWT para o usuário
   _generateToken(user) {
     const payload = {
       id: user.id,
@@ -159,12 +132,7 @@ class AuthService {
     );
   }
 
-  /**
-   * Remove dados sensíveis do objeto de usuário
-   * @param {Object} user - Usuário
-   * @returns {Object} - Usuário sem dados sensíveis
-   * @private
-   */
+  //remove dados sensíveis do objeto de usuário
   _sanitizeUser(user) {
     const userObject = user.toJSON();
     delete userObject.password;
@@ -173,3 +141,12 @@ class AuthService {
 }
 
 module.exports = new AuthService();
+
+
+
+
+
+
+
+
+

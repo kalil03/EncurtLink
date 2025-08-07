@@ -1,12 +1,11 @@
 const jwt = require('jsonwebtoken');
 const logger = require('../logger');
 
-/**
- * Middleware para verificar se o usuário está autenticado
- */
+
+//verificar se o usuário está autenticado
 const authenticate = (req, res, next) => {
   try {
-    // Obter o token do cabeçalho Authorization
+    // token do cabeçalho Authorization
     const authHeader = req.headers.authorization;
     
     if (!authHeader) {
@@ -16,7 +15,7 @@ const authenticate = (req, res, next) => {
       });
     }
 
-    // Verificar formato do token (Bearer <token>)
+    //verificar formato do token (Bearer <token>)
     const parts = authHeader.split(' ');
     
     if (parts.length !== 2 || parts[0] !== 'Bearer') {
@@ -28,7 +27,7 @@ const authenticate = (req, res, next) => {
 
     const token = parts[1];
 
-    // Verificar e decodificar o token
+    //verificar e decodificar o token
     jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
       if (err) {
         logger.warn(`Falha na autenticação: ${err.message}`);
@@ -46,7 +45,7 @@ const authenticate = (req, res, next) => {
         });
       }
 
-      // Adicionar informações do usuário decodificadas à requisição
+      //adicionar informações do usuário decodificadas a requisição
       req.user = decoded;
       return next();
     });

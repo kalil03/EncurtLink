@@ -1,7 +1,7 @@
 const { Sequelize } = require('sequelize');
 const logger = require('../logger');
 
-// Configuração do Sequelize com as variáveis de ambiente
+// sequelize com as variáveis de ambiente
 const sequelize = new Sequelize({
   database: process.env.DB_NAME,
   username: process.env.DB_USER,

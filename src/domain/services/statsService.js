@@ -4,22 +4,14 @@ const { Op } = require('sequelize');
 const logger = require('../../infrastructure/logger');
 const UAParser = require('ua-parser-js');
 
-/**
- * Serviço para gerenciamento de estatísticas de acesso às URLs
- */
 class StatsService {
-  /**
-   * Registra um novo acesso a uma URL
-   * @param {number} urlId - ID da URL acessada
-   * @param {Object} accessData - Dados do acesso
-   * @returns {Promise<Object>} - Acesso registrado
-   */
+
+  //novo acesso a uma URL
   async registerAccess(urlId, accessData) {
     try {
-      // Extrair informações do user-agent
+      //informações do user-agent
       const userAgentInfo = this._parseUserAgent(accessData.userAgent);
-      
-      // Criar o registro de acesso
+      //registro de acesso
       const access = await UrlAccess.create({
         urlId,
         ipAddress: accessData.ipAddress,
@@ -39,15 +31,11 @@ class StatsService {
     }
   }
 
-  /**
-   * Obtém estatísticas de uma URL específica
-   * @param {number} urlId - ID da URL
-   * @param {number} userId - ID do usuário (para verificação de propriedade)
-   * @returns {Promise<Object>} - Estatísticas da URL
-   */
+  
+   // URL específica
   async getUrlStats(urlId, userId) {
     try {
-      // Verificar se a URL pertence ao usuário
+      //verif se a URL 
       const url = await Url.findOne({
         where: { id: urlId, userId }
       });
@@ -57,11 +45,9 @@ class StatsService {
         error.name = 'NotFoundError';
         throw error;
       }
-
-      // Obter contagem total de acessos
+      //cont total de acessos
       const totalClicks = url.clickCount;
-
-      // Obter estatísticas por navegador
+      //navegador
       const browserStats = await UrlAccess.findAll({
         attributes: [
           'browser',
@@ -71,8 +57,7 @@ class StatsService {
         group: ['browser'],
         order: [[sequelize.literal('count'), 'DESC']]
       });
-
-      // Obter estatísticas por sistema operacional
+      // SO
       const osStats = await UrlAccess.findAll({
         attributes: [
           'os',
@@ -82,8 +67,7 @@ class StatsService {
         group: ['os'],
         order: [[sequelize.literal('count'), 'DESC']]
       });
-
-      // Obter estatísticas por dispositivo
+      //dispositivo
       const deviceStats = await UrlAccess.findAll({
         attributes: [
           'device',
@@ -93,8 +77,7 @@ class StatsService {
         group: ['device'],
         order: [[sequelize.literal('count'), 'DESC']]
       });
-
-      // Obter estatísticas por país
+      //país
       const countryStats = await UrlAccess.findAll({
         attributes: [
           'country',
@@ -104,8 +87,7 @@ class StatsService {
         group: ['country'],
         order: [[sequelize.literal('count'), 'DESC']]
       });
-
-      // Obter estatísticas por data (últimos 30 dias)
+      //data (últimos 30 dias)
       const thirtyDaysAgo = new Date();
       thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
@@ -143,26 +125,21 @@ class StatsService {
     }
   }
 
-  /**
-   * Obtém estatísticas gerais de todas as URLs de um usuário
-   * @param {number} userId - ID do usuário
-   * @returns {Promise<Object>} - Estatísticas gerais
-   */
+  
+  //estat gerais de todas as URLs de um usuário
   async getUserStats(userId) {
     try {
-      // Obter todas as URLs do usuário
+      //obter todas as URLs do usuário
       const urls = await Url.findAll({
         where: { userId },
         attributes: ['id', 'shortCode', 'originalUrl', 'clickCount', 'createdAt', 'expiresAt']
       });
 
-      // Calcular total de cliques
+      //total de cliques
       const totalClicks = urls.reduce((sum, url) => sum + url.clickCount, 0);
-
-      // Obter URLs mais clicadas
+      //URLs mais clicadas
       const topUrls = [...urls].sort((a, b) => b.clickCount - a.clickCount).slice(0, 5);
-
-      // Obter estatísticas gerais por navegador
+      //estat gerais por navegador
       const urlIds = urls.map(url => url.id);
       
       const browserStats = await UrlAccess.findAll({
@@ -176,7 +153,7 @@ class StatsService {
         limit: 5
       });
 
-      // Obter estatísticas por data (últimos 30 dias)
+      //data (últimos 30 dias)
       const thirtyDaysAgo = new Date();
       thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
@@ -206,12 +183,7 @@ class StatsService {
     }
   }
 
-  /**
-   * Extrai informações do user-agent
-   * @param {string} userAgentString - String do user-agent
-   * @returns {Object} - Informações extraídas
-   * @private
-   */
+  //extrai informações do user-agent
   _parseUserAgent(userAgentString) {
     if (!userAgentString) {
       return {
@@ -227,7 +199,7 @@ class StatsService {
     return {
       browser: result.browser.name || 'Desconhecido',
       os: result.os.name || 'Desconhecido',
-      device: result.device.type || 'Desktop' // Assume Desktop se não for detectado
+      device: result.device.type || 'Desktop' // assume Desktop se não for detectado
     };
   }
 }

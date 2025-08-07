@@ -1,13 +1,11 @@
 const logger = require('../logger');
 
-/**
- * Middleware para tratamento centralizado de erros
- */
+ //tratamento centralizado de erros
 const errorHandler = (err, req, res, next) => {
-  // Log do erro
+  // log do erro
   logger.error(`${err.name}: ${err.message}\nStack: ${err.stack}`);
 
-  // Erros de validação
+  // validação
   if (err.name === 'ValidationError') {
     return res.status(400).json({
       error: 'Erro de validação',
@@ -15,7 +13,7 @@ const errorHandler = (err, req, res, next) => {
     });
   }
 
-  // Erros de autenticação
+  // autenticação
   if (err.name === 'UnauthorizedError' || err.name === 'JsonWebTokenError') {
     return res.status(401).json({
       error: 'Não autorizado',
@@ -23,7 +21,7 @@ const errorHandler = (err, req, res, next) => {
     });
   }
 
-  // Erros de acesso não permitido
+  // acesso não permitido
   if (err.name === 'ForbiddenError') {
     return res.status(403).json({
       error: 'Acesso negado',
@@ -31,7 +29,7 @@ const errorHandler = (err, req, res, next) => {
     });
   }
 
-  // Erros de recurso não encontrado
+  // recurso não encontrado
   if (err.name === 'NotFoundError') {
     return res.status(404).json({
       error: 'Recurso não encontrado',
@@ -39,7 +37,7 @@ const errorHandler = (err, req, res, next) => {
     });
   }
 
-  // Erros de conflito
+  //conflito
   if (err.name === 'ConflictError') {
     return res.status(409).json({
       error: 'Conflito',
@@ -47,7 +45,7 @@ const errorHandler = (err, req, res, next) => {
     });
   }
 
-  // Erros do Sequelize
+  // Sequelize
   if (err.name === 'SequelizeValidationError' || err.name === 'SequelizeUniqueConstraintError') {
     return res.status(400).json({
       error: 'Erro de validação do banco de dados',
@@ -55,7 +53,7 @@ const errorHandler = (err, req, res, next) => {
     });
   }
 
-  // Erro padrão para outros casos
+  // erro padrão para outros casos
   const statusCode = err.statusCode || 500;
   const message = process.env.NODE_ENV === 'production' 
     ? 'Erro interno do servidor' 

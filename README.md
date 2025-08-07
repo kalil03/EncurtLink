@@ -4,14 +4,14 @@ EncurtLink é um serviço completo de encurtamento de URLs com rastreamento de a
 
 ## Funcionalidades
 
-- ✅ Geração de links curtos com redirecionamento
-- ✅ Expiração automática dos links após tempo configurável
-- ✅ Rastreamento detalhado de acessos (data, IP, navegador, sistema operacional, etc.)
-- ✅ API REST documentada com Swagger
-- ✅ Autenticação via JWT
-- ✅ Deploy com Docker e Docker Compose
-- ✅ Reverse proxy com Traefik
-- ✅ Preparado para deploy na AWS
+- Geração de links curtos com redirecionamento
+- Expiração automática dos links após tempo configurável
+- Rastreamento detalhado de acessos (data, IP, navegador, sistema operacional, etc.)
+- API REST documentada com Swagger
+- Autenticação via JWT
+- Deploy com Docker e Docker Compose
+- Reverse proxy com Traefik
+- Preparado para deploy na AWS
 
 ## Arquitetura
 
@@ -30,22 +30,25 @@ O projeto segue os princípios de Clean Architecture, com separação clara de r
 
 1. Clone o repositório:
 
+<<<<<<< HEAD
 ```bash
 git clone https://github.com/kalil03/encurtlink.git
+=======
+git clone https://github.com/seu-usuario/encurtlink.git
+>>>>>>> de37a6a (Desativado redirecionamento SSL no Traefik)
 cd encurtlink
-```
 
 2. Configure as variáveis de ambiente (opcional):
 
-```bash
 cp .env.example .env
+<<<<<<< HEAD
 ```
+=======
+>>>>>>> de37a6a (Desativado redirecionamento SSL no Traefik)
 
 3. Inicie os containers com Docker Compose:
 
-```bash
 docker-compose up -d
-```
 
 4. Acesse a aplicação:
    - API: http://localhost:3000
@@ -56,26 +59,18 @@ docker-compose up -d
 
 1. Instale as dependências:
 
-```bash
 npm install
-```
 
 2. Configure as variáveis de ambiente:
 
-```bash
 cp .env.example .env
-# Edite o arquivo .env conforme necessário
-```
 
 3. Inicie o servidor de desenvolvimento:
 
-```bash
 npm run dev
-```
 
 ## Estrutura do projeto
 
-```
 ├── src/
 │   ├── domain/           # Regras de negócio e modelos
 │   │   ├── models/       # Modelos de dados
@@ -95,7 +90,6 @@ npm run dev
 ├── .env.example          # Exemplo de variáveis de ambiente
 ├── Dockerfile            # Configuração do Docker
 └── docker-compose.yml    # Configuração do Docker Compose
-```
 
 ## API Endpoints
 

@@ -1,0 +1,16 @@
+# Instruções para configurar o arquivo hosts
+
+Para que a API funcione corretamente, você precisa adicionar a seguinte linha ao arquivo hosts do Windows:
+
+```
+127.0.0.1 api.encurtlink.local
+```
+
+Siga estas etapas:
+
+1. Abra o Bloco de Notas como administrador (clique com o botão direito no Bloco de Notas e selecione "Executar como administrador")
+2. Abra o arquivo: C:\Windows\System32\drivers\etc\hosts
+3. Adicione a linha acima ao final do arquivo
+4. Salve o arquivo
+
+Depois de fazer isso, você poderá acessar a API através do endereço http://api.encurtlink.local/health

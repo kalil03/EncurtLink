@@ -1,6 +1,6 @@
 const swaggerJsdoc = require('swagger-jsdoc');
 
-// Opções de configuração do Swagger
+// opções de configuração do Swagger
 const options = {
   definition: {
     openapi: '3.0.0',

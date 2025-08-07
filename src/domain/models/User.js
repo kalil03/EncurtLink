@@ -2,40 +2,6 @@ const { DataTypes } = require('sequelize');
 const { sequelize } = require('../../infrastructure/database');
 const bcrypt = require('bcrypt');
 
-/**
- * @swagger
- * components:
- *   schemas:
- *     User:
- *       type: object
- *       required:
- *         - email
- *         - password
- *       properties:
- *         id:
- *           type: integer
- *           description: ID único do usuário
- *         name:
- *           type: string
- *           description: Nome do usuário
- *         email:
- *           type: string
- *           description: Email do usuário
- *         password:
- *           type: string
- *           description: Senha do usuário (hash)
- *         role:
- *           type: string
- *           description: Papel do usuário (admin, user)
- *         createdAt:
- *           type: string
- *           format: date-time
- *           description: Data de criação do usuário
- *         updatedAt:
- *           type: string
- *           format: date-time
- *           description: Data da última atualização do usuário
- */
 const User = sequelize.define('User', {
   id: {
     type: DataTypes.INTEGER,
@@ -66,7 +32,7 @@ const User = sequelize.define('User', {
   }
 }, {
   hooks: {
-    // Hash da senha antes de salvar
+    // hash da senha antes de salvar
     beforeCreate: async (user) => {
       if (user.password) {
         user.password = await bcrypt.hash(user.password, 10);
@@ -80,7 +46,7 @@ const User = sequelize.define('User', {
   }
 });
 
-// Método para verificar senha
+// metodo para verificar senha
 User.prototype.checkPassword = async function(password) {
   return bcrypt.compare(password, this.password);
 };

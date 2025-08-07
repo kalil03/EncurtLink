@@ -5,12 +5,12 @@ const { sequelize } = require('./infrastructure/database');
 
 const PORT = process.env.PORT || 3000;
 
-// Sincronizar modelos com o banco de dados
+// sincronizar modelos com o banco de dados
 sequelize.sync({ alter: process.env.NODE_ENV === 'development' })
   .then(() => {
     logger.info('Conexão com o banco de dados estabelecida com sucesso');
     
-    // Iniciar o servidor
+    // iniciar o servidor
     app.listen(PORT, () => {
       logger.info(`Servidor rodando na porta ${PORT}`);
       logger.info(`Documentação da API disponível em: http://localhost:${PORT}/api-docs`);
@@ -21,7 +21,7 @@ sequelize.sync({ alter: process.env.NODE_ENV === 'development' })
     process.exit(1);
   });
 
-// Tratamento de erros não capturados
+// tratamento de erros não capturados
 process.on('uncaughtException', (error) => {
   logger.error('Erro não capturado:', error);
   process.exit(1);

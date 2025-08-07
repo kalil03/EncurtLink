@@ -1,40 +1,21 @@
-# Configuração global do Traefik
-
-# Habilitar o painel de controle
+#painel de controle
 api:
   dashboard: true
   insecure: true  # Em produção, defina como false e configure autenticação
 
-# Configuração de logs
 log:
   level: INFO
 
-# Configuração de acesso
 accessLog: {}
 
-# Configuração de entrypoints
+#entrypoints
 entryPoints:
   web:
     address: ":80"
-    # Redirecionar HTTP para HTTPS em produção
-    # http:
-    #   redirections:
-    #     entryPoint:
-    #       to: websecure
-    #       scheme: https
   websecure:
     address: ":443"
 
-# Configuração de certificados
-# certificatesResolvers:
-#   letsencrypt:
-#     acme:
-#       email: admin@encurtlink.com
-#       storage: /etc/traefik/acme.json
-#       httpChallenge:
-#         entryPoint: web
-
-# Configuração de providers
+#providers
 providers:
   docker:
     endpoint: "unix:///var/run/docker.sock"
